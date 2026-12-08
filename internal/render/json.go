@@ -42,7 +42,6 @@ type jsonResult struct {
 }
 
 type jsonSummary struct {
-	Runs   int     `json:"runs"`
 	MinMs  float64 `json:"min_ms"`
 	P50Ms  float64 `json:"p50_ms"`
 	P95Ms  float64 `json:"p95_ms"`
@@ -120,7 +119,7 @@ func ErrorJSON(w io.Writer, err error) error {
 
 func summaryJSON(s stats.Summary) jsonSummary {
 	return jsonSummary{
-		Runs: s.N, MinMs: msFloat(s.Min), P50Ms: msFloat(s.P50), P95Ms: msFloat(s.P95),
+		MinMs: msFloat(s.Min), P50Ms: msFloat(s.P50), P95Ms: msFloat(s.P95),
 		MaxMs: msFloat(s.Max), MeanMs: msFloat(s.Mean),
 	}
 }

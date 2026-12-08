@@ -223,6 +223,9 @@ func TestSummaryJSON(t *testing.T) {
 			t.Errorf("summary JSON missing %s:\n%s", want, buf.String())
 		}
 	}
+	if n := strings.Count(buf.String(), `"runs"`); n != 1 {
+		t.Errorf(`"runs" appears %d times, want once at the top level:%s%s`, n, "\n", buf.String())
+	}
 }
 
 func TestErrorJSON(t *testing.T) {
