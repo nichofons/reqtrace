@@ -1,0 +1,8 @@
+GET https://example.com/ · 200 OK · HTTP/2.0 · TLS 1.3 · 93.184.215.14:443 · 1.3 kB
+
+DNS        ██                          12 ms
+TCP          ███                       18 ms
+TLS             ████████               41 ms
+TTFB                    ██████████     55 ms
+Download                          █     6 ms
+Total                                 132 ms

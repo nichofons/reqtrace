@@ -1,0 +1,9 @@
+GET https://example.com/ · 200 OK · HTTP/2.0 · 20 runs, 2 failed
+
+           p50 waterfall                 p50      p95
+DNS                                     0 ms   0.6 ms  ran 1/20
+TCP                                     0 ms   0.9 ms  ran 1/20
+TLS                                     0 ms     2 ms  ran 1/20
+TTFB       ██████████████████████      52 ms    71 ms
+Download                         ██     6 ms     9 ms
+Total                                  58 ms    80 ms
