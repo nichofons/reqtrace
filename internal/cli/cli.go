@@ -31,7 +31,8 @@ type Env struct {
 	Stderr io.Writer
 	Getenv func(string) string
 	// ColorCapable reports that stdout is a terminal that understands ANSI
-	// escapes. Run still honors NO_COLOR, TERM=dumb and --no-color.
+	// escapes. Run still honors NO_COLOR, FORCE_COLOR, TERM=dumb and
+	// --no-color.
 	ColorCapable bool
 	// ShowProgress allows a run counter on stderr during -n runs.
 	ShowProgress bool
@@ -289,14 +290,15 @@ func fail(env Env, cfg config, err error) int {
 }
 
 func useColor(cfg config, env Env) bool {
-	if cfg.noColor || cfg.json || !env.ColorCapable {
-		return false
-	}
 	// https://no-color.org: any non-empty value disables color.
-	if env.Getenv("NO_COLOR") != "" || env.Getenv("TERM") == "dumb" {
+	if cfg.noColor || cfg.json || env.Getenv("NO_COLOR") != "" {
 		return false
 	}
-	return true
+	// FORCE_COLOR keeps color in pipes and CI logs that render ANSI.
+	if env.Getenv("FORCE_COLOR") != "" {
+		return true
+	}
+	return env.ColorCapable && env.Getenv("TERM") != "dumb"
 }
 
 // barWidth leaves room for the label, value columns and the "ran 1/20" note.

@@ -80,6 +80,8 @@ func TestColor(t *testing.T) {
 		{"--no-color", Env{ColorCapable: true}, []string{"--no-color"}, false},
 		{"NO_COLOR", Env{ColorCapable: true, Getenv: env(map[string]string{"NO_COLOR": "1"})}, nil, false},
 		{"TERM=dumb", Env{ColorCapable: true, Getenv: env(map[string]string{"TERM": "dumb"})}, nil, false},
+		{"FORCE_COLOR in a pipe", Env{Getenv: env(map[string]string{"FORCE_COLOR": "1"})}, nil, true},
+		{"NO_COLOR beats FORCE_COLOR", Env{Getenv: env(map[string]string{"FORCE_COLOR": "1", "NO_COLOR": "1"})}, nil, false},
 	}
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
