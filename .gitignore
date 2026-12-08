@@ -1,0 +1,9 @@
+# Binaries
+/reqtrace
+/reqtrace.exe
+/dist/
+
+# Test and coverage output
+*.test
+*.out
+coverage.*
