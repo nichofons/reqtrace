@@ -1,0 +1,33 @@
+version: "2"
+
+linters:
+  enable:
+    - errorlint    # wrap and compare errors with errors.Is/As
+    - gocritic
+    - gosec
+    - misspell
+    - revive
+    - unconvert
+    - unparam
+    - usestdlibvars
+  settings:
+    revive:
+      rules:
+        - name: exported
+        - name: package-comments
+        - name: var-naming
+    gosec:
+      excludes:
+        - G402 # InsecureSkipVerify is the documented --insecure flag
+  exclusions:
+    presets:
+      - std-error-handling
+    rules:
+      # Tests write fixed files and print to buffers; errcheck noise only.
+      - path: _test\.go
+        linters: [errcheck, gosec]
+
+formatters:
+  enable:
+    - gofmt
+    - goimports

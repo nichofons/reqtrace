@@ -16,11 +16,15 @@ import (
 var version = ""
 
 func main() {
+	os.Exit(run())
+}
+
+func run() int {
 	ctx, stop := signal.NotifyContext(context.Background(), os.Interrupt)
 	defer stop()
 
 	stdoutTTY := termutil.IsTerminal(os.Stdout)
-	code := cli.Run(ctx, os.Args[1:], cli.Env{
+	return cli.Run(ctx, os.Args[1:], cli.Env{
 		Stdout:       os.Stdout,
 		Stderr:       os.Stderr,
 		Getenv:       os.Getenv,
@@ -29,8 +33,6 @@ func main() {
 		TermWidth:    termutil.Width(os.Stdout),
 		Version:      resolveVersion(),
 	})
-	stop()
-	os.Exit(code)
 }
 
 // resolveVersion prefers the release ldflags value, then the module version
