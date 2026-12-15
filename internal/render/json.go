@@ -8,7 +8,7 @@ import (
 	"time"
 
 	"github.com/nichofons/reqtrace/internal/stats"
-	"github.com/nichofons/reqtrace/internal/trace"
+	"github.com/nichofons/reqtrace/trace"
 )
 
 // The JSON shapes below are part of reqtrace's interface for scripts and CI,

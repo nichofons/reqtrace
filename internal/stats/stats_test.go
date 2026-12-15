@@ -4,7 +4,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/nichofons/reqtrace/internal/trace"
+	"github.com/nichofons/reqtrace/trace"
 )
 
 func ms(n float64) time.Duration { return time.Duration(n * float64(time.Millisecond)) }

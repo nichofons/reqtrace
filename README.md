@@ -180,11 +180,39 @@ on a timeline. A few details took more care than the happy path:
   small body that arrived with the headers, can read as 0 ms. Linux and
   macOS report microseconds.
 
+## Use it as a library
+
+The timing code is a public package, so other Go programs can time requests
+the same way the CLI does:
+
+```go
+import "github.com/nichofons/reqtrace/trace"
+
+tr := trace.New(trace.Options{Timeout: 10 * time.Second})
+defer tr.Close()
+
+res, err := tr.Run(ctx, "https://go.dev")
+if err != nil {
+	var pe *trace.PhaseError
+	if errors.As(err, &pe) {
+		log.Printf("failed during %s after %s", pe.Phase, pe.Elapsed)
+	}
+	return err
+}
+for _, s := range res.Final().Spans {
+	fmt.Println(s.Phase.Key(), s.Duration, s.Skipped)
+}
+```
+
+Each run starts cold (new DNS lookup, TCP connection and TLS handshake)
+unless `Options.ReuseConnections` is set. The other packages stay internal:
+only `trace` is part of the supported API.
+
 Code layout:
 
 ```text
 main.go               wires the CLI to the real terminal
-internal/trace        httptrace hooks, timeline → spans, redirects, errors
+trace                 public package: httptrace hooks, timeline → spans, redirects, errors
 internal/stats        percentiles and per-phase aggregation across runs
 internal/render       waterfall, p50/p95 table, JSON
 internal/cli          flags, color decisions, the -n loop, exit codes

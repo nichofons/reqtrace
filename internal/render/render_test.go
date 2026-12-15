@@ -12,7 +12,7 @@ import (
 	"time"
 
 	"github.com/nichofons/reqtrace/internal/stats"
-	"github.com/nichofons/reqtrace/internal/trace"
+	"github.com/nichofons/reqtrace/trace"
 )
 
 var update = flag.Bool("update", false, "rewrite golden files in testdata/")
