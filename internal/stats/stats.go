@@ -6,7 +6,7 @@ import (
 	"slices"
 	"time"
 
-	"github.com/nichofons/reqtrace/internal/trace"
+	"github.com/nichofons/reqtrace/trace"
 )
 
 // Percentile returns the p-th percentile (0–100) of samples using linear

@@ -9,7 +9,7 @@ import (
 	"time"
 
 	"github.com/nichofons/reqtrace/internal/stats"
-	"github.com/nichofons/reqtrace/internal/trace"
+	"github.com/nichofons/reqtrace/trace"
 )
 
 // Options controls text output.

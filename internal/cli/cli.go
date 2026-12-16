@@ -14,7 +14,7 @@ import (
 
 	"github.com/nichofons/reqtrace/internal/render"
 	"github.com/nichofons/reqtrace/internal/stats"
-	"github.com/nichofons/reqtrace/internal/trace"
+	"github.com/nichofons/reqtrace/trace"
 )
 
 // Exit codes.
